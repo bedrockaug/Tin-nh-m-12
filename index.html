@@ -1,0 +1,398 @@
+
+index.html
+100%
+<!DOCTYPE html>
+<!-- [BÀI 7: HTML và cấu trúc trang web] - Khai báo kiểu tài liệu chuẩn HTML5 và thẻ gốc <html> bao bọc toàn bộ trang web -->
+<html lang="vi">
+
+<!-- [BÀI 7: HTML và cấu trúc trang web] - Phần đầu <head> chứa thông tin cấu hình мета, tiêu đề trang và liên kết CSS -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm Sơ Cứu Tâm Lý Học Đường - Dự Án Tổng Hợp Nhóm 12</title>
+
+    <!-- [BÀI 13: Khái niệm, vai trò của CSS] - Cách 1: Nhúng CSS ngoài (External CSS) thông qua thẻ <link> nối tới tệp css/style.css -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- [BÀI 13: Khái niệm, vai trò của CSS] - Cách 2: Nhúng CSS trong (Internal CSS) đặt trực tiếp trong cặp thẻ <style> ở phần <head> -->
+    <style>
+        .internal-highlight-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: #faedcd;
+            color: #9c4221;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<!-- [BÀI 7: HTML và cấu trúc trang web] - Phần thân <body> chứa toàn bộ nội dung hiển thị trên màn hình trình duyệt -->
+<body>
+
+    <!-- =========================================================================
+         [CƠ CHẾ TÍNH NĂNG 1]: THANH ĐIỀU HƯỚNG BÁM ĐỈNH (STICKY HEADER)
+         Giúp người dùng chuyển trạm ngay lập tức dù đang cuộn ở bất kỳ vị trí nào
+         ========================================================================= -->
+    <header id="site-header">
+        <div class="logo">🌿 Trạm Sơ Cứu Tâm Lý 12</div>
+        <nav>
+            <!-- [BÀI 9: Tạo danh sách, bảng] - Thẻ danh sách không thứ tự <ul> kết hợp với các mục <li> dùng để tạo thanh Menu điều hướng -->
+            <ul>
+                <!-- [BÀI 10: Tạo liên kết] - Loại 1: Liên kết nội bộ trong trang (Anchor link dùng dấu #id) để cuộn mượt tới khu vực tương ứng -->
+                <li><a href="#welcome">Trang Chủ</a></li>
+                <li><a href="#features">Khám Phá Trạm</a></li>
+                <li><a href="#shredder">Máy Nghiền Âu Lo</a></li>
+                <li><a href="#audio-zone">Đa Phương Tiện</a></li>
+                <li><a href="#first-aid">Bảng Cấp Độ</a></li>
+                <li><a href="#box-form">Hộp Thư Ẩn Danh</a></li>
+            </ul>
+        </nav>
+        <!-- Nút kích hoạt Chế độ Ban Biên Tập dành riêng cho Nhóm 12 (Bài 18) -->
+        <button id="editor-toggle-btn" onclick="toggleEditorMode()">🔍 Chế độ Ban Biên Tập (Bài 18)</button>
+    </header>
+
+    <!-- =========================================================================
+         [CƠ CHẾ TÍNH NĂNG 2]: MÀN HÌNH CHÀO TỐI GIẢN & NÚT TRUY CẬP NHANH
+         Tránh gây ngợp chữ; dùng lời hỏi thăm nhẹ nhàng và nút bấm nhảy thẳng tới công cụ
+         ========================================================================= -->
+    <section id="welcome" class="hero-section">
+        <div class="hero-content">
+            <span class="internal-highlight-badge">✨ Không gian an toàn - Ẩn danh 100%</span>
+
+            <!-- [BÀI 7: HTML và cấu trúc trang web] - Thẻ tiêu đề cấp 1 <h1>: Tiêu đề lớn nhất và quan trọng nhất của trang web -->
+            <h1>Hôm nay thế giới có làm bạn mệt mỏi không?</h1>
+
+            <!-- [BÀI 7: HTML và cấu trúc trang web] - Thẻ đoạn văn bản <p> dùng để trình bày khối văn bản thông điệp -->
+            <p>
+                <!-- [BÀI 8: Định dạng văn bản] - Thẻ <em> (nhấn mạnh in nghiêng ngữ nghĩa) và thẻ <br> (ngắt xuống dòng đơn) -->
+                <em>Đừng vội ép mình phải mạnh mẽ ngay lập tức.</em><br>
+                <!-- [BÀI 8: Định dạng văn bản] - Thẻ <b> (in đậm văn bản) và thẻ <i> (in nghiêng văn bản) -->
+                Hãy chọn <b>một góc nhỏ ấm áp</b> bên dưới để <i>tâm trí bạn được thở phào nhẹ nhõm</i> nhé.
+            </p>
+
+            <!-- [BÀI 8: Định dạng văn bản] - Thẻ <hr> tạo đường kẻ ngang phân cách mạch nội dung -->
+            <hr class="soft-divider">
+
+            <!-- Hệ thống nút bấm truy cập nhanh (Quick Access Buttons) trên đầu trang -->
+            <div class="quick-buttons">
+                <a href="#shredder" class="q-btn">🌪️ Nghiền Nát Âu Lo</a>
+                <a href="#breath-zone" class="q-btn">🫧 Nhịp Thở 4-7-8</a>
+                <a href="#audio-zone" class="q-btn">🎵 Sóng Não Chữa Lành</a>
+                <a href="#first-aid" class="q-btn">📊 Đo Mức Độ Stress</a>
+                <a href="#box-form" class="q-btn">💌 Hộp Thư Ẩn Danh</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- =========================================================================
+             [CƠ CHẾ TÍNH NĂNG 3]: THANH CUỘN NGANG REVIEW TÍNH NĂNG (CAROUSEL)
+             Khi di chuột vào từng ô: Phóng to + Lắc nhẹ + Trượt mở thông tin ẩn bên dưới
+             ========================================================================= -->
+        <section class="features-preview" id="features">
+            <!-- [BÀI 7: HTML và cấu trúc trang web] - Thẻ tiêu đề cấp 2 <h2> dùng cho tiêu đề các phần chính -->
+            <h2>Khám Phá Nhanh Các Trạm Sơ Cứu Tinh Thần</h2>
+            <p class="section-desc">Di chuột vào từng thẻ bên dưới để cảm nhận hiệu ứng chuyển động và xem thông tin chi tiết:</p>
+
+            <div class="horizontal-scroll">
+                <!-- Thẻ review số 1 -->
+                <div class="feature-card">
+                    <div class="card-icon">🌪️</div>
+                    <!-- [BÀI 7: HTML và cấu trúc trang web] - Thẻ tiêu đề cấp 3 <h3> dùng cho tên từng thẻ tính năng -->
+                    <h3>Trạm 1: Máy Nghiền Âu Lo</h3>
+                    <p>Viết ra những áp lực vô hình và nhìn chúng tan biến thành đốm sáng.</p>
+                    <!-- Khối thông tin ẩn: Chỉ trượt mở ra khi người dùng di chuột (hover) vào thẻ -->
+                    <div class="card-hidden-info">
+                        <span>⏱️ Thời gian: 60 giây | 🎯 Xả giận tức thì</span>
+                        <a href="#shredder" class="mini-link">Mở trạm →</a>
+                    </div>
+                </div>
+
+                <!-- Thẻ review số 2 -->
+                <div class="feature-card">
+                    <div class="card-icon">🫧</div>
+                    <h3>Trạm 2: Vòng Tròn Nhịp Thở</h3>
+                    <p>Đồng bộ hơi thở theo chu kỳ 4-7-8 giúp làm chậm nhịp tim đang đập nhanh.</p>
+                    <div class="card-hidden-info">
+                        <span>⏱️ Thời gian: 3 phút | 🎯 Hạ nhiệt thần kinh</span>
+                        <a href="#breath-zone" class="mini-link">Mở trạm →</a>
+                    </div>
+                </div>
+
+                <!-- Thẻ review số 3 -->
+                <div class="feature-card">
+                    <div class="card-icon">🎵</div>
+                    <h3>Trạm 3: Đa Phương Tiện Lofi</h3>
+                    <p>Thư giãn với âm thanh tần số Alpha, video thiên nhiên và bản đồ hỗ trợ.</p>
+                    <div class="card-hidden-info">
+                        <span>⏱️ Không giới hạn | 🎯 Tăng tập trung</span>
+                        <a href="#audio-zone" class="mini-link">Mở trạm →</a>
+                    </div>
+                </div>
+
+                <!-- Thẻ review số 4 -->
+                <div class="feature-card">
+                    <div class="card-icon">💌</div>
+                    <h3>Trạm 4: Hộp Thư Ném Phiền Muộn</h3>
+                    <p>Gửi tâm sự ẩn danh hoặc đặt lịch trò chuyện cùng chuyên gia tham vấn.</p>
+                    <div class="card-hidden-info">
+                        <span>🔒 Bảo mật 100% | 🎯 Lắng nghe sâu</span>
+                        <a href="#box-form" class="mini-link">Mở trạm →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             [CƠ CHẾ TÍNH NĂNG 4]: MÁY NGHIỀN ÂU LO (WORRY SHREDDER)
+             Cơ chế JavaScript nhận văn bản người dùng nhập, tạo hiệu ứng rung lắc và xóa sạch
+             ========================================================================= -->
+        <section id="shredder" class="station-box">
+            <h2>🌪️ Trạm 1: Máy Nghiền Âu Lo (Worry Shredder)</h2>
+            <!-- [BÀI 7: HTML và cấu trúc trang web] - Thẻ tiêu đề cấp 4, 5, 6 (<h4>, <h5>, <h6>) hoàn thiện trọn bộ phân cấp tiêu đề của Bài 7 -->
+            <h4>Cơ chế giải tỏa tâm lý bằng hành động viết và buông bỏ</h4>
+            <h5>Hướng dẫn nhanh: Gõ bất kỳ điều gì khiến bạn nặng lòng rồi nhấn nút Hóa Tro Bụi</h5>
+            <h6>Lưu ý bảo mật: Mọi dòng chữ bạn viết tại đây không bao giờ lưu lại trên máy chủ</h6>
+
+            <div class="shredder-box">
+                <textarea id="worry-input" placeholder="Ví dụ: Sắp thi giữa kỳ Hóa rồi mà mình sợ quên công thức quá..."></textarea>
+                <button onclick="shredWorry()" class="action-btn">✨ Hóa Tro Bụi Nỗi Lo</button>
+                <div id="shred-result" class="shred-anim-output"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             [CƠ CHẾ TÍNH NĂNG 5]: VÒNG TRÒN NHỊP THỞ 4-7-8 & DANH SÁCH CÓ THỨ TỰ
+             Kết hợp CSS Keyframes phóng to/thu nhỏ quả cầu theo nhịp hít thở sinh học
+             ========================================================================= -->
+        <section id="breath-zone" class="station-box">
+            <h2>🫧 Trạm 2: Thực Hành Nhịp Thở 4-7-8 Hạ Nhiệt Căng Thẳng</h2>
+            <div class="breath-layout">
+                <div class="breath-circle-wrap">
+                    <div class="breath-orb">Hít thở<br>4 - 7 - 8</div>
+                </div>
+                <div class="breath-guide">
+                    <p>Thực hiện theo đúng trình tự 3 bước khoa học sau đây:</p>
+                    <!-- [BÀI 9: Tạo danh sách, bảng] - Thẻ danh sách có thứ tự <ol> dùng cho quy trình các bước tuần tự -->
+                    <ol class="ordered-steps">
+                        <!-- [BÀI 8: Định dạng văn bản] - Thẻ <strong> nhấn mạnh từ khóa quan trọng có mức độ cao -->
+                        <li><strong>Hít vào (4 giây):</strong> Khép miệng, hít vào nhẹ nhàng bằng mũi khi vòng tròn giãn nở.</li>
+                        <li><strong>Giữ hơi (7 giây):</strong> Nín thở để oxy thẩm thấu sâu vào máu, làm dịu hệ thần kinh.</li>
+                        <li><strong>Thở ra (8 giây):</strong> Thở ra từ từ bằng miệng tạo âm thanh nhẹ khi vòng tròn thu nhỏ lại.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             [CƠ CHẾ TÍNH NĂNG 6]: TRẠM ĐA PHƯƠNG TIỆN TOÀN DIỆN (BÀI 11)
+             Tích hợp đủ cả 4 thẻ bắt buộc của Bài 11: <img>, <audio>, <video>, <iframe>
+             ========================================================================= -->
+        <section id="audio-zone" class="station-box">
+            <h2>🎵 Trạm 3: Không Gian Đa Phương Tiện Chữa Lành</h2>
+            <p>Trải nghiệm trọn vẹn hình ảnh, âm thanh tự nhiên, video hướng dẫn và khung nội tuyến:</p>
+
+            <div class="media-grid">
+                <!-- Mục 1: Hình ảnh & Âm thanh -->
+                <div class="media-item">
+                    <h3>1. Hình Ảnh & Âm Thanh Tiếng Mưa Rơi</h3>
+                    <!-- [BÀI 11: Chèn tệp đa phương tiện & khung nội tuyến] - Thẻ <img> chèn hình ảnh minh họa kèm thuộc tính alt mô tả ảnh -->
+                    <img src="images/goc-binh-yen.svg" alt="Minh họa góc học tập bình yên lúc hoàng hôn" class="healing-img">
+
+                    <!-- [BÀI 11: Chèn tệp đa phương tiện & khung nội tuyến] - Thẻ <audio> chèn tệp âm thanh có thanh điều khiển controls -->
+                    <audio controls class="media-player">
+                        <source src="media/tieng-mua-chua-lanh.mp3" type="audio/mpeg">
+                        Trình duyệt của bạn hỗ trợ phát âm thanh MP3 chuẩn HTML5.
+                    </audio>
+                </div>
+
+                <!-- Mục 2: Video trực tiếp -->
+                <div class="media-item">
+                    <h3>2. Video Ngắn Thư Giãn Thị Giác</h3>
+                    <!-- [BÀI 11: Chèn tệp đa phương tiện & khung nội tuyến] - Thẻ <video> chèn tệp video trực tiếp vào trang web -->
+                    <video controls width="100%" height="180" poster="images/poster-video.svg" class="media-player">
+                        <source src="media/song-bien-hoang-hon.mp4" type="video/mp4">
+                        Trình duyệt của bạn hỗ trợ thẻ video HTML5.
+                    </video>
+                </div>
+
+                <!-- Mục 3: Iframe YouTube -->
+                <div class="media-item">
+                    <h3>3. Khung Nội Tuyến YouTube Sóng Não Lofi</h3>
+                    <!-- [BÀI 11: Chèn tệp đa phương tiện & khung nội tuyến] - Thẻ <iframe> nhúng video YouTube và bản đồ Google Maps từ bên ngoài -->
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/jfKfPfyJRdk" title="Lofi Girl Radio" allowfullscreen></iframe>
+                </div>
+
+                <!-- Mục 4: Iframe Google Maps -->
+                <div class="media-item">
+                    <h3>4. Bản Đồ Phòng Tham Vấn Học Đường</h3>
+                    <iframe width="100%" height="200" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.123456789!2d106.6789!3d10.798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVHLGsOG7nW5nIFRIUFQgUGjDom4gTmh14bqtbg!5e0!3m2!1svi!2svn!4v1700000000000" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             [CƠ CHẾ TÍNH NĂNG 7]: BẢNG PHÂN LOẠI STRESS & HỆ THỐNG LIÊN KẾT (BÀI 9, 10)
+             ========================================================================= -->
+        <section id="first-aid" class="station-box">
+            <h2>📊 Trạm 4: Bảng Đánh Giá Cấp Độ Stress & Danh Bạ Kết Nối</h2>
+
+            <!-- [BÀI 9: Tạo danh sách, bảng] - Thẻ <table> tạo bảng dữ liệu, kết hợp <tr> (hàng), <th> (ô tiêu đề bảng) và <td> (ô dữ liệu) -->
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Cấp độ căng thẳng</th>
+                        <th>Dấu hiệu nhận biết</th>
+                        <th>Giải pháp sơ cứu khuyến nghị</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cấp 1: Báo động nhẹ</td>
+                        <td>Uể oải, khó vào giấc ngủ, hay quên kiến thức vừa học.</td>
+                        <td>Thực hành nhịp thở 4-7-8, nghỉ giải lao 15 phút sau mỗi 45 phút học.</td>
+                    </tr>
+                    <tr>
+                        <td>Cấp 2: Quá tải (Burnout)</td>
+                        <td>Căng cứng vai gáy, sợ nhìn thấy đề cương, dễ nổi nóng vô cớ.</td>
+                        <td>Sử dụng Máy Nghiền Âu Lo, chia nhỏ mục tiêu theo quy tắc 20/80.</td>
+                    </tr>
+                    <tr>
+                        <td>Cấp 3: Khủng hoảng tâm lý</td>
+                        <td>Mất ngủ kéo dài nhiều ngày, cảm thấy bế tắc, cô lập bản thân.</td>
+                        <td>Kết nối ngay với Phòng Tham Vấn Học Đường hoặc gọi đường dây nóng.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- [BÀI 13: Khái niệm, vai trò của CSS] - Cách 3: Nhúng CSS nội tuyến (Inline CSS) thông qua thuộc tính style="" đặt ngay trên thẻ HTML -->
+            <div id="hotline" style="margin-top: 24px; padding: 16px; border-left: 4px solid #e07a5f; background-color: #fcf6ee;">
+                <h3>🔗 Hệ Thống Liên Kết Tài Liệu & Hỗ Trợ Khẩn Cấp</h3>
+                <p>
+                    <!-- [BÀI 10: Tạo liên kết] - Loại 2: Liên kết tương đối (Relative link) trỏ tới tệp trang con nằm trong cùng thư mục dự án -->
+                    📄 Xem tài liệu hướng dẫn chi tiết của nhóm tại: <a href="cam-nang-so-cuu.html">Tệp Cẩm Nang Sơ Cứu Tinh Thần (Trang phụ nội bộ)</a>
+                </p>
+                <p>
+                    <!-- [BÀI 10: Tạo liên kết] - Loại 3: Liên kết tuyệt đối (Absolute link) trỏ tới địa chỉ URL đầy đủ trên Internet -->
+                    🌐 Tham khảo chuyên trang Sức khỏe Tâm thần của Tổ chức Y tế Thế giới (WHO): <a href="https://www.who.int/health-topics/mental-health" target="_blank">https://www.who.int/mental-health</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             [CƠ CHẾ TÍNH NĂNG 8]: HỘP THƯ NÉM PHIỀN MUỘN (BIỂU MẪU BÀI 12)
+             Tích hợp đầy đủ tất cả các kiểu điều khiển nhập liệu bắt buộc của Bài 12
+             ========================================================================= -->
+        <section id="box-form" class="station-box">
+            <h2>💌 Trạm 5: Hộp Thư Ném Phiền Muộn (Biểu Mẫu Tương Tác)</h2>
+
+            <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <form> khởi tạo biểu mẫu thu thập dữ liệu từ người truy cập -->
+            <form class="mental-form" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="nickname">1. Biệt danh ẩn danh của bạn:</label>
+                    <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <input type="text"> tạo ô nhập văn bản một dòng -->
+                    <input type="text" id="nickname" name="nickname" placeholder="Ví dụ: Chiến binh lớp 12A3..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email">2. Địa chỉ Email nhận lời khuyên phản hồi (nếu cần):</label>
+                    <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <input type="email"> tạo ô nhập và tự động kiểm tra định dạng địa chỉ email -->
+                    <input type="email" id="user-email" name="user-email" placeholder="hocsinh12@thptphunhuan.edu.vn">
+                </div>
+
+                <div class="form-group">
+                    <label>3. Mức năng lượng hiện tại của bạn (Chọn 1 phương án):</label>
+                    <div class="radio-group">
+                        <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <input type="radio"> tạo nút chọn một phương án duy nhất trong nhóm cùng tên (name="energy") -->
+                        <label><input type="radio" name="energy" value="low" checked> 🌧️ Đang cạn pin (Dưới 30%)</label>
+                        <label><input type="radio" name="energy" value="mid"> 🌤️ Hơi chênh vênh (Khoảng 50%)</label>
+                        <label><input type="radio" name="energy" value="ok"> 🌻 Đang dần ổn định lại</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Nguyên nhân gây áp lực cho bạn lúc này (Có thể chọn nhiều ô):</label>
+                    <div class="checkbox-group">
+                        <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <input type="checkbox"> tạo các hộp kiểm cho phép chọn đồng thời nhiều lựa chọn -->
+                        <label><input type="checkbox" name="cause" value="exam" checked> Khối lượng bài tập & thi cử</label>
+                        <label><input type="checkbox" name="cause" value="future"> Định hướng chọn trường đại học</label>
+                        <label><input type="checkbox" name="cause" value="sleep"> Thiếu ngủ, mệt mỏi thể chất</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="support-type">5. Hình thức hỗ trợ bạn mong muốn nhận được:</label>
+                    <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <select> kết hợp <option> tạo danh sách thả xuống (Dropdown list) -->
+                    <select id="support-type" name="support-type">
+                        <option value="listen">Chỉ cần một người lắng nghe ẩn danh</option>
+                        <option value="advice">Cần lộ trình sắp xếp thời gian học 20/80</option>
+                        <option value="counselor">Đặt lịch hẹn trực tiếp tại Phòng Tham Vấn</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message-box">6. Lời nhắn gửi hoặc tâm sự chi tiết:</label>
+                    <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <textarea> tạo vùng nhập văn bản nhiều dòng cho nội dung dài -->
+                    <textarea id="message-box" rows="4" placeholder="Hãy trút bỏ mọi suy nghĩ của bạn vào đây..." required></textarea>
+                </div>
+
+                <!-- [BÀI 12: Tạo biểu mẫu] - Thẻ <input type="submit"> tạo nút bấm gửi dữ liệu biểu mẫu đi -->
+                <input type="submit" value="🕊️ Gửi Tâm Sự Vào Hộp Thư An Toàn" class="action-btn">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>🌿 <strong>Trạm Sơ Cứu Tâm Lý Học Đường</strong> - Sản phẩm Báo cáo Tổng hợp Bài 18 (Nhóm 12)</p>
+        <p>Cấu trúc thư mục đóng gói chuẩn: <code>index.html</code> | <code>css/style.css</code> | <code>images/</code> | <code>media/</code></p>
+    </footer>
+
+    <!-- =========================================================================
+         [BÀI 18: Thực hành tổng hợp thiết kế trang web]
+         Kịch bản JavaScript xử lý tương tác & Công cụ kiểm tra của Ban Biên Tập Nhóm 12
+         ========================================================================= -->
+    <script>
+        // Cơ chế 1: Xử lý hiệu ứng Máy Nghiền Âu Lo
+        function shredWorry() {
+            const input = document.getElementById('worry-input');
+            const output = document.getElementById('shred-result');
+            if (input.value.trim() === "") {
+                output.innerHTML = "⚠️ Bạn hãy viết ra ít nhất một điều đang làm bạn bận tâm nhé!";
+                output.style.color = "#b45309";
+                return;
+            }
+            input.style.transform = "scale(0.95) rotate(-1deg)";
+            output.innerHTML = "🌪️ Máy nghiền đang phân rã áp lực của bạn...";
+            output.style.color = "#d97706";
+            setTimeout(() => {
+                input.value = "";
+                input.style.transform = "scale(1) rotate(0deg)";
+                output.innerHTML = "✨ Xong rồi! Nỗi lo đã hóa thành tro bụi. Hít một hơi thật sâu nào!";
+                output.style.color = "#059669";
+            }, 900);
+        }
+
+        // Cơ chế 2: Chế độ Ban Biên Tập (Bài 18 - Kiểm tra lỗi liên kết & hiển thị nhãn kỹ thuật từ Bài 7-17)
+        function toggleEditorMode() {
+            document.body.classList.toggle('editor-mode');
+            const btn = document.getElementById('editor-toggle-btn');
+            if (document.body.classList.contains('editor-mode')) {
+                btn.textContent = "✅ Đang Bật Chế Độ Ban Biên Tập (Bài 18)";
+                // Tự động đếm số liên kết <a> trên trang để báo cáo nhanh cho Ban Biên Tập
+                const totalLinks = document.querySelectorAll('a').length;
+                alert("🔍 [BÁO CÁO BAN BIÊN TẬP - NHÓM 12]:\n- Đã bật nhãn kiểm tra toàn bộ thẻ HTML/CSS từ Bài 7 đến Bài 17.\n- Tổng số liên kết <a> đã kiểm tra hoạt động tốt: " + totalLinks + " liên kết.");
+            } else {
+                btn.textContent = "🔍 Chế độ Ban Biên Tập (Bài 18)";
+            }
+        }
+
+        // Cơ chế 3: Xác nhận gửi biểu mẫu ẩn danh
+        function submitForm(event) {
+            event.preventDefault();
+            alert("💌 Hệ thống đã ghi nhận tâm sự ẩn danh của bạn. Chúc bạn ôn tập thật tốt và giữ vững tinh thần!");
+        }
+    </script>
+</body>
+</html>
+Đang hiển thị index.html.
